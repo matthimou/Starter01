@@ -1,34 +1,37 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
+  // useState is a React Hook that lets you add state to your component
+  // count is the current value, setCount is the function to update it
   const [count, setCount] = useState(0)
 
+  // This function will run when the button is clicked
+  const handleClick = () => {
+    setCount(count + 1)
+  }
+
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
+    <div className="App">
+      <h1>Welcome to React!</h1>
+      <p>This is your starter project. Start building here!</p>
+
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
+        <button onClick={handleClick}>
+          Clicked {count} times
         </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+        <p>Try clicking the button above</p>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+
+      <div className="tips">
+        <h2>Quick Tips:</h2>
+        <ul>
+          <li>Edit this file (src/App.jsx) to see changes instantly</li>
+          <li>Create new components in the src/components folder</li>
+          <li>Check out the README.md for helpful commands</li>
+        </ul>
+      </div>
+    </div>
   )
 }
 
